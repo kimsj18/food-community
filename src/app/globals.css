@@ -1,26 +1,254 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ==========================================================================
+   Design tokens — design.pen 의 variables 를 그대로 옮긴 것.
+   값을 여기서 직접 고치지 말고 design.pen 을 수정한 뒤 다시 핸드오프할 것.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Pretendard Variable";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/PretendardVariable.woff2") format("woff2-variations");
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* `static` 이 없으면 Tailwind 가 실제로 쓰인 토큰만 :root 에 내보낸다.
+   디자인 시스템은 토큰 전체가 항상 CSS 변수로 존재해야 하므로 static 을 쓴다. */
+@theme static {
+  /* --- Primitive: brand ------------------------------------------------- */
+  --color-brand-50: #f3f6f1;
+  --color-brand-100: #e4ebe0;
+  --color-brand-200: #c9d8c2;
+  --color-brand-300: #a5bd9b;
+  --color-brand-400: #80a173;
+  --color-brand-500: #5e7a52;
+  --color-brand-600: #4b6342;
+  --color-brand-700: #3c4e35;
+  --color-brand-800: #313f2c;
+  --color-brand-900: #293425;
+  --color-brand-950: #141c12;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* --- Primitive: neutral (Tailwind 기본 neutral 회색을 덮어씀) ---------- */
+  --color-neutral-50: #fffdf8;
+  --color-neutral-100: #f5f0e8;
+  --color-neutral-200: #e8e0d4;
+  --color-neutral-300: #d6cbbb;
+  --color-neutral-400: #b5a898;
+  --color-neutral-500: #8c7b6b;
+  --color-neutral-600: #706153;
+  --color-neutral-700: #574a3e;
+  --color-neutral-800: #3d2e1f;
+  --color-neutral-900: #2b2016;
+  --color-neutral-950: #1a120b;
+
+  /* --- Primitive: success ------------------------------------------------ */
+  --color-success-50: #f0fdf4;
+  --color-success-100: #dcfce7;
+  --color-success-200: #bbf7d0;
+  --color-success-300: #86efac;
+  --color-success-400: #4ade80;
+  --color-success-500: #16a34a;
+  --color-success-600: #15803d;
+  --color-success-700: #166534;
+  --color-success-800: #14532d;
+  --color-success-900: #134427;
+  --color-success-950: #052e16;
+
+  /* --- Primitive: warning ------------------------------------------------ */
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-200: #fde68a;
+  --color-warning-300: #fcd34d;
+  --color-warning-400: #fbbf24;
+  --color-warning-500: #d97706;
+  --color-warning-600: #b45309;
+  --color-warning-700: #92400e;
+  --color-warning-800: #783412;
+  --color-warning-900: #652b12;
+  --color-warning-950: #3b1506;
+
+  /* --- Primitive: error -------------------------------------------------- */
+  --color-error-50: #fdf3f1;
+  --color-error-100: #fce4df;
+  --color-error-200: #faccc3;
+  --color-error-300: #f5a797;
+  --color-error-400: #ee7d67;
+  --color-error-500: #c25b4a;
+  --color-error-600: #b34434;
+  --color-error-700: #963729;
+  --color-error-800: #7c3126;
+  --color-error-900: #692d25;
+  --color-error-950: #381412;
+
+  /* --- Primitive: info --------------------------------------------------- */
+  --color-info-50: #eff6ff;
+  --color-info-100: #dbeafe;
+  --color-info-200: #bfdbfe;
+  --color-info-300: #93c5fd;
+  --color-info-400: #60a5fa;
+  --color-info-500: #3b82f6;
+  --color-info-600: #2563eb;
+  --color-info-700: #1d4ed8;
+  --color-info-800: #1e40af;
+  --color-info-900: #1e3a8a;
+  --color-info-950: #172554;
+
+  /* --- Primitive: alpha / transparent ------------------------------------ */
+  --color-brand-500-alpha-25: #5e7a5240;
+  --color-neutral-800-alpha-31: #3d2e1f50;
+  --color-neutral-800-alpha-6: #3d2e1f10;
+  --color-white-alpha-38: #ffffff60;
+  --color-transparent: #00000000;
+
+  /* --- Semantic: background ---------------------------------------------- */
+  --color-background-brand: var(--color-brand-500);
+  --color-background-brand-subtle: var(--color-brand-50);
+  --color-background-default: var(--color-neutral-100);
+  --color-background-surface: var(--color-neutral-50);
+  --color-background-muted: var(--color-neutral-200);
+  --color-background-disabled: var(--color-neutral-200);
+  --color-background-overlay: var(--color-neutral-800-alpha-31);
+  --color-background-success: var(--color-success-50);
+  --color-background-warning: var(--color-warning-50);
+  --color-background-info: var(--color-info-50);
+  /* NOTE: design.pen 에서 color-background-error 만 primitive 램프가 아니라
+     다크 테마 토큰 $d-error(#FF6B6B)를 가리킨다. 다른 status background 는
+     모두 *-50 이므로 디자인 파일 쪽 오타로 보이지만, 핸드오프는 원본을
+     그대로 옮긴다. 고치려면 design.pen 에서 $color-error-50 으로 변경할 것. */
+  --color-background-error: #ff6b6b;
+
+  /* --- Semantic: border --------------------------------------------------- */
+  --color-border-brand: var(--color-brand-500);
+  --color-border-default: var(--color-neutral-300);
+  --color-border-subtle: var(--color-neutral-200);
+  --color-border-disabled: var(--color-neutral-300);
+  --color-border-success: var(--color-success-500);
+  --color-border-warning: var(--color-warning-500);
+  --color-border-error: var(--color-error-500);
+  --color-border-info: var(--color-info-500);
+
+  /* --- Semantic: text ----------------------------------------------------- */
+  --color-text-default: var(--color-neutral-800);
+  --color-text-secondary: var(--color-neutral-500);
+  --color-text-tertiary: var(--color-neutral-400);
+  --color-text-disabled: var(--color-neutral-400);
+  --color-text-brand: var(--color-brand-500);
+  --color-text-on-brand: var(--color-neutral-50);
+  --color-text-on-error: var(--color-neutral-50);
+  --color-text-success: var(--color-success-600);
+  --color-text-warning: var(--color-warning-600);
+  --color-text-error: var(--color-error-500);
+  --color-text-info: var(--color-info-600);
+
+  /* --- Semantic: shadow / indicator --------------------------------------- */
+  --color-shadow-default: var(--color-neutral-800-alpha-6);
+  --color-shadow-brand: var(--color-brand-500-alpha-25);
+  --color-indicator-inactive: var(--color-white-alpha-38);
+
+  /* --- Typography: family -------------------------------------------------- */
+  --font-sans: "Pretendard Variable", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+
+  /* --- Typography: primitive size ramp (유틸리티가 아닌 참조용 변수) ------- */
+  --font-size-100: 12px;
+  --font-size-200: 14px;
+  --font-size-300: 16px;
+  --font-size-400: 20px;
+  --font-size-500: 24px;
+  --font-size-600: 28px;
+  --font-size-700: 32px;
+  --font-size-800: 36px;
+  --font-size-900: 40px;
+
+  /* --- Typography: weight -------------------------------------------------- */
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* --- Typography: line height (Tailwind 기본값을 디자인 값으로 덮어씀) ---- */
+  --leading-tight: 1.2;
+  --leading-normal: 1.4;
+
+  /* --- Typography: 10단계 텍스트 스타일 -------------------------------------
+     text-<name> 한 클래스로 size + line-height + weight + tracking 이 모두 적용됨.
+     자간은 전 단계 공통 -2%. */
+  --text-display-lg: var(--font-size-800);
+  --text-display-lg--line-height: var(--leading-tight);
+  --text-display-lg--font-weight: var(--font-weight-bold);
+  --text-display-lg--letter-spacing: -0.02em;
+
+  --text-display-md: var(--font-size-700);
+  --text-display-md--line-height: var(--leading-tight);
+  --text-display-md--font-weight: var(--font-weight-bold);
+  --text-display-md--letter-spacing: -0.02em;
+
+  --text-display-sm: var(--font-size-600);
+  --text-display-sm--line-height: var(--leading-tight);
+  --text-display-sm--font-weight: var(--font-weight-bold);
+  --text-display-sm--letter-spacing: -0.02em;
+
+  --text-heading-lg: var(--font-size-500);
+  --text-heading-lg--line-height: var(--leading-tight);
+  --text-heading-lg--font-weight: var(--font-weight-bold);
+  --text-heading-lg--letter-spacing: -0.02em;
+
+  --text-heading-md: var(--font-size-400);
+  --text-heading-md--line-height: var(--leading-tight);
+  --text-heading-md--font-weight: var(--font-weight-bold);
+  --text-heading-md--letter-spacing: -0.02em;
+
+  --text-heading-sm: var(--font-size-300);
+  --text-heading-sm--line-height: var(--leading-tight);
+  --text-heading-sm--font-weight: var(--font-weight-semibold);
+  --text-heading-sm--letter-spacing: -0.02em;
+
+  --text-body-lg: var(--font-size-300);
+  --text-body-lg--line-height: var(--leading-normal);
+  --text-body-lg--font-weight: var(--font-weight-regular);
+  --text-body-lg--letter-spacing: -0.02em;
+
+  --text-body-md: var(--font-size-200);
+  --text-body-md--line-height: var(--leading-normal);
+  --text-body-md--font-weight: var(--font-weight-regular);
+  --text-body-md--letter-spacing: -0.02em;
+
+  --text-label-lg: var(--font-size-200);
+  --text-label-lg--line-height: var(--leading-normal);
+  --text-label-lg--font-weight: var(--font-weight-semibold);
+  --text-label-lg--letter-spacing: -0.02em;
+
+  --text-label-md: var(--font-size-100);
+  --text-label-md--line-height: var(--leading-normal);
+  --text-label-md--font-weight: var(--font-weight-regular);
+  --text-label-md--letter-spacing: -0.02em;
+
+  /* --- Radius (Tailwind 기본 스케일을 디자인 값으로 덮어씀) ---------------- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  /* design.pen 의 radius 변수는 8/12/16/24 뿐인데, Button·TextField·TextArea·
+     Select·Toast·Dropzone 은 전부 raw 10 을 쓴다(=변수 참조가 아님). 20군데 넘게
+     반복되는 사실상의 토큰이라 이름을 붙여 둔다. design.pen 쪽에서 radius 변수로
+     승격하거나 12 로 통일하면 여기도 같이 정리할 것. */
+  --radius-control: 10px;
+
+  /* --- Spacing ------------------------------------------------------------
+     디자인의 spacing-8/12/16/20/24/32 는 Tailwind 기본 스케일과 1:1로 맞아떨어져서
+     --spacing-* 를 덮어쓰지 않는다. p-2=8, p-3=12, p-4=16, p-5=20, p-6=24, p-8=32.
+     아래 변수는 참조/문서용. */
+  --ds-spacing-8: 8px;
+  --ds-spacing-12: 12px;
+  --ds-spacing-16: 16px;
+  --ds-spacing-20: 20px;
+  --ds-spacing-24: 24px;
+  --ds-spacing-32: 32px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background-default);
+  color: var(--color-text-default);
+  font-family: var(--font-sans);
 }

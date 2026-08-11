@@ -1,0 +1,20 @@
+{
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR:-.}/scripts/claude-bash-guard.mjs\"",
+            "timeout": 10,
+            "statusMessage": "dev 서버 실행 방식 확인 중"
+          }
+        ]
+      }
+    ]
+  }
+}

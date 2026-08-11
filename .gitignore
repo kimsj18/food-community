@@ -32,6 +32,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# 값이 없는 템플릿이라 커밋한다.
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +41,24 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+*storybook.log
+storybook-static
+
+# 로컬 도구 설정. 사람마다 다르거나 우리 백엔드 프로젝트를 가리킨다.
+# .claude/settings.json(공용 훅 설정)은 커밋한다.
+.claude/settings.local.json
+.mcp.json
+
+# npx skills 가 받아 오는 외부 스킬. 내용은 skills-lock.json 으로 다시 받는다
+# (`npx skills add supabase/agent-skills`). .claude/skills 는 여기로 걸린 심링크다.
+/.agents/
+/.claude/skills/
+
+# 작업하며 남은 스크래치. 코드가 참조하지 않는다.
+/images/
+/screenshot-*.png
+
+# 실제로 쓰는 폰트는 public/fonts/ 에 있다. 루트의 둘은 받아 두고 남은 원본이다.
+/PretendardVariable.woff2
+/PretendardVariable.woff2.zip
