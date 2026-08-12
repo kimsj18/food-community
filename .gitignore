@@ -45,20 +45,14 @@ next-env.d.ts
 *storybook.log
 storybook-static
 
-# 로컬 도구 설정. 사람마다 다르거나 우리 백엔드 프로젝트를 가리킨다.
-# .claude/settings.json(공용 훅 설정)은 커밋한다.
-.claude/settings.local.json
-.mcp.json
-
-# npx skills 가 받아 오는 외부 스킬. 내용은 skills-lock.json 으로 다시 받는다
-# (`npx skills add supabase/agent-skills`). .claude/skills 는 여기로 걸린 심링크다.
-/.agents/
-/.claude/skills/
-
-# 작업하며 남은 스크래치. 코드가 참조하지 않는다.
+# 작업 중 생긴 스크래치. 저장소에 남길 이유가 없다.
+# 경로 앞의 / 는 루트만 가리킨다 — public/images/ 와 public/fonts/ 는 그대로 커밋된다.
 /images/
 /screenshot-*.png
-
-# 실제로 쓰는 폰트는 public/fonts/ 에 있다. 루트의 둘은 받아 두고 남은 원본이다.
+# public/fonts/ 에 이미 같은 파일이 있다. 루트의 것은 압축을 풀다 남은 사본이다.
 /PretendardVariable.woff2
 /PretendardVariable.woff2.zip
+
+# 개인 설정. 절대 경로와 세션별 허용 목록이라 사람마다 다르다.
+# 팀이 공유하는 훅 설정은 .claude/settings.json 쪽이고 그건 커밋한다.
+.claude/settings.local.json

@@ -13,6 +13,22 @@
 - 수치·색의 출처는 `design.pen` 이다. 코드에서 임의로 바꾸지 않는다. 시안이 틀렸으면 그대로 옮기고 `components/inventory.ts` 의 `DESIGN_FINDINGS` 에 남긴다.
 - 작업 후 `npx vitest --project storybook run` 통과 확인.
 
+# PWA 에셋 = 생성물
+
+아이콘·파비콘·스플래시에 적용한다.
+
+- 원본은 루트의 `logo.png` 하나다. 아이콘·파비콘·스플래시는 전부 `npm run pwa:assets` 가 거기서 만든다.
+  `public/icons/**`, `public/splash/**`, `src/app/favicon.ico`, `src/app/apple-icon.png`,
+  `src/app/_pwa/apple-splash.generated.ts` 는 생성물이다. 손으로 고치지 말고 로고를 갈아끼운 뒤 다시 돌린다.
+- 스크립트가 배경을 알파로 빼고 락업에서 마크만 잘라낸다. 좌표를 손으로 박지 않는다 — 로고가 바뀌어도 다시 돌리면 되게 해 뒀다.
+- 파비콘과 manifest 의 `any` 아이콘에는 배경을 깔지 않는다. 반대로 `apple-icon.png` 와 maskable 아이콘에는 반드시 깐다.
+  iOS 는 apple-touch-icon 의 투명을 검정으로 채우고, Android 런처는 투명 아이콘 뒤에 흰 판을 깐다.
+- 스플래시·테마 색의 출처는 `src/app/_pwa/theme.ts` 다. `scripts/pwa-assets.config.mjs` 가 이 파일을 읽으므로 값을 복사해 두지 않는다.
+  globals.css 의 토큰을 고치면 여기도 고치고 `npm run pwa:assets` 를 다시 돌린다.
+- iOS 스플래시는 기기 해상도가 정확히 맞는 이미지가 있을 때만 뜬다. 기기를 추가하려면
+  `scripts/pwa-assets.config.mjs` 의 `IOS_DEVICES` 에 넣고 다시 돌린다.
+- `public/sw.js` 는 설치 조건을 채우는 용도뿐이다. 캐시를 붙이지 않는다 — 오프라인을 하게 되면 Serwist 로 간다.
+
 # 데이터 접근 = Next.js BFF
 
 모든 Supabase 접근에 적용한다.
