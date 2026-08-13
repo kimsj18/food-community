@@ -12,6 +12,7 @@ export {
 } from './PhotoUploader'
 export { PlaceCard, type PlaceCardProps } from './PlaceCard'
 export { ProfileHeader, type ProfileHeaderProps } from './ProfileHeader'
+export { PromoBanner, type PromoBannerProps } from './PromoBanner'
 export { RegisterFab } from './RegisterFab'
 export { SearchBar, type SearchBarProps } from './SearchBar'
 export { readApiFailure, type ApiFailure } from './api-error'
