@@ -7,6 +7,7 @@ import { tokenRgb } from '@/design-system/tokens'
 import { mockFetch } from './_components/story-fetch'
 import { atViewport } from './_components/story-viewports'
 import { PLACES } from './_data/places'
+import { FEATURED_PROGRAM } from './_data/programs'
 import MainPage from './page'
 
 /** grid-template-columns 의 트랙 수 = 실제 열 수. */
@@ -33,10 +34,10 @@ export const Desktop: Story = { parameters: atViewport('desktop') }
 export const Wide: Story = { parameters: atViewport('wide') }
 
 /**
- * design.pen: `07 Main Page (Warm)` 대조.
+ * design.pen: `17 Main Page + Banner` 대조.
  *
- * Greeting Section → Search Wrapper → List Section(Section Header + 카드 4장)
- * + 우하단 FAB + 하단 Bottom Nav.
+ * Greeting Section → Banner Section → Search Wrapper
+ * → List Section(Section Header + 카드 4장) + 우하단 FAB + 하단 Bottom Nav.
  */
 export const MatchesDesign: Story = {
   parameters: atViewport('mobile'),
@@ -56,22 +57,33 @@ export const MatchesDesign: Story = {
     /* 루트 화면이라 뒤로가기는 자리만 비웠다. DESIGN_FINDINGS 참고. */
     await expect(canvas.queryByRole('button', { name: '뒤로' })).toBeNull()
 
-    /* 인사말 — 시안은 DM Sans 14 / DM Serif 22. DS 로는 body-md / heading-lg 다.
-       DESIGN_FINDINGS 의 "화면이 DS 밖 폰트를 쓴다" 항목 참고. */
+    /* 인사말 — 17 에서 body-md / heading-md 타입 스타일로 정리됐다(07 은 DM Sans 14 /
+       DM Serif 22 였다). DESIGN_FINDINGS 의 "화면이 DS 밖 폰트를 쓴다" 항목 참고. */
     await expectStyle(canvas.getByText('안녕하세요'), {
       fontSize: '14px',
       fontWeight: '400',
       color: tokenRgb('color-text-secondary'),
     })
     await expectStyle(canvas.getByText('이번 주말, 어디로 갈까요?'), {
-      fontSize: '24px',
+      fontSize: '20px',
       fontWeight: '700',
       color: tokenRgb('color-text-default'),
     })
 
-    /* Greeting Section pad [24,16,0,16] / gap 4 */
+    /* Greeting Section pad [24,16,0,16] / gap 8 */
     const greeting = canvas.getByText('안녕하세요').parentElement!
-    await expectStyle(greeting, { paddingTop: '24px', rowGap: '4px' })
+    await expectStyle(greeting, { paddingTop: '24px', rowGap: '8px' })
+
+    /* Banner Section — 인사말 바로 아래. 위아래 padding 이 0 이라 인사말에 붙는다. */
+    const banner = canvas.getByRole('link', { name: /구로 맛집 탐방/ })
+    await expect(banner).toHaveAttribute('href', `/programs/${FEATURED_PROGRAM.id}`)
+    await expectStyle(banner.firstElementChild!, {
+      height: '160px',
+      backgroundColor: tokenRgb('color-background-brand'),
+    })
+    await expect(
+      Math.round(banner.getBoundingClientRect().top - greeting.getBoundingClientRect().bottom),
+    ).toBe(0)
 
     /* 검색 */
     await expect(canvas.getByPlaceholderText('맛집 이름으로 검색')).toBeInTheDocument()

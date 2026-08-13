@@ -1,15 +1,19 @@
 import { Button } from '@/design-system/components'
 
 import { PageHeader, PageShell } from '../_components'
-import { MyPlaceList } from './MyPlaceList'
+import { MyPageTabs } from './MyPageTabs'
 import { ProfileSection } from './ProfileSection'
 
 /**
- * design.pen: `11 My Page (Warm)`
+ * design.pen: `20 My Page + Payment` / `21 My Page + Cancel History`
+ * (앞선 시안 `11 My Page (Warm)` 의 갱신판)
  *
  * Top Nav("마이페이지", 좌측 버튼 opacity 0) → Profile Section → Divider
- * → Posts Section("내가 쓴 글 (3)" + 카드 3장) → Logout Section(Btn Secondary)
- * → Bottom Nav(마이 탭 활성)
+ * → Tab Nav(내 글 · 결제 내역 · 취소 내역) → 선택한 탭의 목록
+ * → Logout Section(Btn Secondary) → Bottom Nav(마이 탭 활성)
+ *
+ * 11 에 없던 Tab Nav 가 Divider 와 목록 사이에 들어왔다. 20 과 21 은 같은 화면의
+ * 두 번째·세 번째 탭이 눌린 상태라 한 화면으로 합친다.
  *
  * 카드는 메인과 같은 그리드 규칙을 쓴다.
  *
@@ -31,7 +35,7 @@ export default function MyPage() {
 
       <hr className="border-border-default -mx-4 border-t md:-mx-6" />
 
-      <MyPlaceList />
+      <MyPageTabs />
 
       {/* Logout Section pad [8,16,16,16]. 섹션 자체가 BFF 로 POST 하는 form 이다. */}
       <form action="/api/auth/logout" method="post" className="flex pt-2 pb-4 md:justify-end">
